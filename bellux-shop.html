@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BELLUX SHOP — Premium</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet"><style>
+:root{
+  --gold:#FFD700;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:#000;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+}
+
+.hero{
+  text-align:center;
+  padding:120px 20px 80px;
+  position:relative;
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:56px;
+  color:var(--gold);
+  letter-spacing:2px;
+}
+
+.hero p{opacity:0.8}
+
+.price{font-size:28px;margin:20px 0}
+.old-price{text-decoration:line-through;color:#777;margin-left:10px}
+
+button{
+  background:var(--gold);
+  border:none;
+  padding:16px 32px;
+  border-radius:14px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{transform:scale(1.1)}
+
+/* PARALLAX LIGHT */
+.bg-glow{
+  position:fixed;
+  top:-50%;left:-50%;
+  width:200%;height:200%;
+  background:radial-gradient(circle, rgba(255,215,0,0.08), transparent 60%);
+  animation:rotate 30s linear infinite;
+  z-index:-1;
+}
+@keyframes rotate{to{transform:rotate(360deg)}}
+
+/* SCROLL EFFECT */
+.reveal{
+  opacity:0;
+  transform:translateY(60px);
+  transition:1s cubic-bezier(.17,.67,.3,1);
+}
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:12px;
+  margin-top:40px;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:14px;
+  transform:scale(0.85);
+  opacity:0;
+  transition:0.8s;
+}
+.gallery img.active{
+  transform:scale(1);
+  opacity:1;
+}
+
+/* 3D CARD */
+.card{
+  background:#111;
+  padding:25px;
+  border-radius:16px;
+  margin-top:15px;
+  transition:transform 0.2s ease;
+  transform-style:preserve-3d;
+}
+
+/* VIDEO BACKGROUND */
+.video-bg{
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  opacity:0.15;
+  z-index:-2;
+}
+
+.section{margin-top:80px}
+
+.edit-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+}
+
+</style></head><body><div class="bg-glow"></div><div class="container"><div class="hero"><video class="video-bg" autoplay muted loop>
+  <source src="https://www.w3schools.com/howto/rain.mp4" type="video/mp4">
+</video><h1 id="title">BELLUX SHOP</h1>
+<p id="desc">Премиум мужское бельё нового уровня</p><div class="price">
+<span id="price">150 сомони</span>
+<span class="old-price" id="oldPrice">200 сомони</span>
+</div><button onclick="order()">Купить сейчас</button>
+
+</div><div class="gallery">
+<img src="https://via.placeholder.com/300">
+<img src="https://via.placeholder.com/300">
+<img src="https://via.placeholder.com/300">
+<img src="https://via.placeholder.com/300">
+<img src="https://via.placeholder.com/300">
+</div><div class="section">
+<h2 class="reveal">Преимущества</h2>
+<div class="card reveal">Максимальный комфорт</div>
+<div class="card reveal">Премиум дизайн</div>
+<div class="card reveal">Долговечность</div>
+</div><div class="section">
+<h2 class="reveal">Отзыв</h2>
+<div class="card reveal">Лучшее бельё которое покупал</div>
+</div></div><button class="edit-btn" onclick="edit()">✏️</button>
+
+<script>
+
+/* SCROLL ANIMATION */
+function reveal(){
+let reveals=document.querySelectorAll('.reveal');
+let imgs=document.querySelectorAll('.gallery img');
+
+reveals.forEach(el=>{
+let top=el.getBoundingClientRect().top;
+if(top<window.innerHeight-60){el.classList.add('active')}
+});
+
+imgs.forEach(el=>{
+let top=el.getBoundingClientRect().top;
+if(top<window.innerHeight-60){el.classList.add('active')}
+});
+}
+
+window.addEventListener('scroll',reveal);
+window.addEventListener('load',reveal);
+
+/* 3D EFFECT */
+document.querySelectorAll('.card').forEach(card=>{
+card.addEventListener('mousemove',e=>{
+let x=e.offsetX;
+let y=e.offsetY;
+let centerX=card.offsetWidth/2;
+let centerY=card.offsetHeight/2;
+let rotateX=(y-centerY)/10;
+let rotateY=(centerX-x)/10;
+card.style.transform=`rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+});
+
+card.addEventListener('mouseleave',()=>{
+card.style.transform='rotateX(0) rotateY(0)';
+});
+});
+
+/* EDIT */
+function edit(){
+let t=prompt("Название"); if(t) title.innerText=t;
+let d=prompt("Описание"); if(d) desc.innerText=d;
+let p=prompt("Цена"); if(p) price.innerText=p;
+let o=prompt("Старая цена"); if(o) oldPrice.innerText=o;
+}
+
+/* ORDER */
+function order(){
+let text=encodeURIComponent("Хочу заказать: "+title.innerText);
+window.open("https://wa.me/992XXXXXXXXX?text="+text);
+}
+
+</script></body>
+</html>
